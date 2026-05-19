@@ -1,0 +1,25 @@
+<h1>{{ product().title | titlecase }}</h1>
+<p>description: {{ product().description | lowercase }}</p>
+<p>category: {{ product().category | uppercase }}</p>
+<p>price: {{ product().price | currency: 'ILS' }}</p>
+<p>discount: {{ product().discountPercentage / 100 | percent }}</p>
+<p>{{ product().meta.createdAt | date: 'fullDate' }}</p>
+<p>{{ product().meta.updatedAt | date: "dd---MMMM (yyyy) 'at' hh:mm a" }}</p>
+
+<!-- <pre>{{ product() | json }}</pre> -->
+<!-- כי לא הגדרנו אותו במחלקה Object.keys-לא ניתן לגשת ל -->
+<h2>Dimensions</h2>
+@for (obj of product().dimensions | keyvalue; track obj.key) {
+  <p>
+    <strong>{{ obj.key }} &rarr;</strong> {{ obj.value }}
+  </p>
+}
+<!-- keyvalue - ממיר אוביקט למערך של זוגות מפתח-ערך -->
+<!-- {a:100, b:200} => [['a', 100], ['b', 200]] -->
+
+<h2>Some Reviews</h2>
+<ul>
+  @for (review of product().reviews; track $index) {
+    <li>{{ review.comment }} (by {{ review.reviewerName }})</li>
+  }
+</ul>

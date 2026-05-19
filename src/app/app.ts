@@ -1,13 +1,15 @@
 import { Component, signal } from '@angular/core';
-import { Lifecycle } from './lifecycle/lifecycle';
+import { Product } from "./product/product";
+// import { Lifecycle } from './lifecycle/lifecycle';
 
 @Component({
   selector: 'app-root',
-  imports: [Lifecycle],
+  imports: [Product],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
+  /*
   n = signal(0);
   obj = signal({ val: 0 });
 
@@ -25,4 +27,7 @@ export class App {
     });
     // this.obj.update((old) => ({ ...old, val: x }));
   }
+    */
+
+
 }
