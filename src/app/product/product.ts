@@ -1,14 +1,7 @@
-import {
-  CurrencyPipe,
-  DatePipe,
-  JsonPipe,
-  KeyValuePipe,
-  LowerCasePipe,
-  PercentPipe,
-  TitleCasePipe,
-  UpperCasePipe,
-} from '@angular/common';
+import { CurrencyPipe, DatePipe, JsonPipe, KeyValuePipe, LowerCasePipe, PercentPipe, SlicePipe, TitleCasePipe, UpperCasePipe, NgClass, NgIf } from '@angular/common';
 import { Component, signal } from '@angular/core';
+import { DotsPipe } from '../shared/dots-pipe';
+import { ClickColor } from "../shared/click-color";
 
 @Component({
   selector: 'app-product',
@@ -21,7 +14,12 @@ import { Component, signal } from '@angular/core';
     DatePipe,
     // JsonPipe,
     KeyValuePipe,
-  ],
+    SlicePipe,
+    DotsPipe,
+    NgClass,
+    NgIf,
+    ClickColor
+],
   templateUrl: './product.html',
   styleUrl: './product.scss',
 })

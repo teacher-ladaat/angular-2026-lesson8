@@ -1,14 +1,15 @@
-<h1>{{ product().title | titlecase }}</h1>
-<p>description: {{ product().description | lowercase }}</p>
+<h1>{{ product().title | titlecase | dots }}</h1>
+<p>description: {{ product().description | dots : 100 | lowercase}}</p>
 <p>category: {{ product().category | uppercase }}</p>
 <p>price: {{ product().price | currency: 'ILS' }}</p>
-<p>discount: {{ product().discountPercentage / 100 | percent }}</p>
+<p clickme="pink">discount: {{ product().discountPercentage / 100 | percent }}</p>
 <p>{{ product().meta.createdAt | date: 'fullDate' }}</p>
-<p>{{ product().meta.updatedAt | date: "dd---MMMM (yyyy) 'at' hh:mm a" }}</p>
+<p [class.x]="product().title.length > 10">{{ product().meta.updatedAt | date: "dd---MMMM (yyyy) 'at' hh:mm a" | lowercase }}</p>
+<!-- <p *ngIf="product().title.length > 10">ngIf</p> -->
 
 <!-- <pre>{{ product() | json }}</pre> -->
 <!-- כי לא הגדרנו אותו במחלקה Object.keys-לא ניתן לגשת ל -->
-<h2>Dimensions</h2>
+<h2 clickme>Dimensions</h2>
 @for (obj of product().dimensions | keyvalue; track obj.key) {
   <p>
     <strong>{{ obj.key }} &rarr;</strong> {{ obj.value }}
@@ -19,7 +20,7 @@
 
 <h2>Some Reviews</h2>
 <ul>
-  @for (review of product().reviews; track $index) {
+  @for (review of product().reviews | slice: 0 : 2; track $index) {
     <li>{{ review.comment }} (by {{ review.reviewerName }})</li>
   }
 </ul>
